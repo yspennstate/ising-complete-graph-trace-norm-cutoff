@@ -1,0 +1,252 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{lmodern}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\title[Simultaneous cutoff for Ising evolution]{A simultaneous trace norm cutoff for Ising evolution on the complete graph}
+\author{Yitzchak Shmalo}
+\thanks{Work done while in research partnership with Axia (BRAG Research Partnership).}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{29 December 2026}
+\keywords{Scrambling, Ising evolution, trace norm, cutoff, random couplings}
+\subjclass[2020]{Primary 81P45; Secondary 82C10, 60F05, 60B20}
+\begin{document}
+\begin{abstract}
+A single commuting two-body Hamiltonian can scramble all vectors in a product basis on every fixed fraction of fewer than half the spins in time of order $\sqrt{\log n}$. We determine the transition window and its Gaussian profile in trace norm for Gaussian couplings. After removal of the internal evolution of each observed subsystem, its state is close to a product of weakly polarized spins uniformly over all subsystems of the specified size. The proof separates atypical sparse signed sums of interaction rows from large arrays of differences. A bounded spectral width per spin permits this time scale. The sum of incident interaction norms grows with system size.
+\end{abstract}
+\maketitle
+
+\section{The transition}\label{intro}
+Sekino and Susskind \cite{SS} proposed that black holes scramble information in a time logarithmic in the number of degrees of freedom. Commuting Ising interactions are a solvable test case. Lashkari, Stanford, Hastings, Osborne and Hayden \cite[Sec.~4]{LS} let spins on a graph interact through $ZZ$ terms and start from a product basis of $X$ eigenstates. At one special time the state is a graph state, the entropy of a set of spins is the rank over $\F$ of a block of the adjacency matrix, and a block of full rank makes the reduced state maximally mixed; they argue that for suitable random graphs the block of a given set of at most half the spins has full rank with probability close to one. They also observe that on a sparse random graph a single spin is mixed after a time of order $\sqrt{\log n}$. In \cite[Sec.~5]{LS} they prove a lower bound of order $\log n$ when every two-body term has norm at most a constant divided by the largest degree. A global Ising interaction together with local chaotic dynamics is studied as a minimal model of fast scrambling in \cite{BBKGS}, and \cite{YL} bounds the growth of operators under all-to-all two-body interactions.
+
+We treat one dense Gaussian model at all times near the transition. The result concerns every set of a fixed fraction of fewer than half the spins at once, it holds throughout a time window and not only at a tuned time, and it gives the limiting trace norm distance as a function of the position in the window. The couplings here have size $n^{-1/2}$, so the hypothesis of the lower bound in \cite{LS} does not hold, and the transition occurs at time of order $\sqrt{\log n}$. In the model every computational-basis state in the conserved basis remains stationary as a density operator. The result is specific to the complementary basis.
+
+The argument at the special time uses that every phase is $\pm1$, so that the state is a stabilizer state and its reduced states are given by ranks over $\F$. Gaussian couplings at a general time have no such structure. It is replaced by an exact formula for the reduced matrix, whose entries are products $F_E(v)$ of cosines indexed by the half differences $v$ of two spin configurations on $E$, and by the estimate
+\[
+ \max_{|E|=m}\sum_{v\ne0}2^{-|\supp v|}\bigl|F_E(v)-a^{|\supp v|}\bigr|^2\longrightarrow0
+\]
+in probability. The difficulty is the maximum over exponentially many sets $E$. For sparse differences we remove a few exceptional sites, chosen after the couplings are seen, and for dense differences we bound a high moment.
+
+Let $G_{ij}$ for $1\le i<j\le n$ be independent standard real Gaussians. Complete the matrix symmetrically with zero diagonal. With $X_i,Z_i$ the Pauli matrices at site $i$, set
+\[
+ H=\frac{g}{\sqrt n}\sum_{i<j}G_{ij}Z_iZ_j,\qquad g>0.
+\]
+Take all $2^n$ product eigenvectors of the individual $X_i$. For the all-plus input let $\rho_E(t)$ be the reduced state on $E$ at time $t$ under $e^{-\ii t H}$. Write $H_E$ for the sum of terms internal to $E$ and
+$\sigma_E=e^{\ii tH_E}\rho_E(t)e^{-\ii tH_E}$.
+All other inputs are local $Z$ flips commuting with the dynamics. In particular all have exactly the same energy distribution, even at finite $n$. Write $\Phi$ for the standard normal distribution function.
+
+\begin{theorem}\label{main}
+Fix $0<f<1/2$, put $m=\lfloor fn\rfloor$ and $b_n=1-m/n$. At times satisfying
+\begin{equation}\label{time}
+ 4g^2 b_n t^2=\log n+s,\qquad s\in\R\text{ fixed},
+\end{equation}
+put $a=e^{-2g^2 b_nt^2}$. In probability over the Hamiltonian,
+\begin{align}
+ \max_{|E|=m}\left\|\sigma_E-\bigotimes_{i\in E}\frac{I+aX_i}{2}\right\|_1&\longrightarrow0,\label{prod}\\
+ \max_{|E|=m}\left|\norm{\rho_E(t)-2^{-m}I}_1-
+ \left(4\Phi\left(\frac{\sqrt f\,e^{-s/2}}{2}\right)-2\right)\right|&\longrightarrow0.\label{profile}
+\end{align}
+The second assertion holds simultaneously for every indicated input. The largest distance over $|E|\le m$ has the same limit. At any fixed multiple strictly above the leading transition time the largest distance tends to zero. At every time up to a fixed nonnegative multiple strictly below one, even the smallest distance among the size-$m$ cuts tends to two uniformly.
+\end{theorem}
+
+The time unit is fixed by $g$. With high probability $\norm H=O(gn)$ and every row has squared coupling sum $O(g^2)$. The absolute incident sums have order $g\sqrt n$ by concentration. This example therefore does not obey an absolute incident strength bound independent of $n$. At fixed $f$ the transition time is asymptotic to $\sqrt{\log n}/(2g\sqrt{1-f})$ and its window has order $1/(g\sqrt{\log n})$. The limit is for the full trace norm, whose maximum is two.
+
+Figures~\ref{fig:window} and~\ref{fig:time} show the distance at small sizes, computed from the exact formula for the reduced matrix for one set $E$ and averaged over sampled couplings. The values lie above the limit profile; the convergence is slow.
+
+\begin{figure}[ht]
+\centering
+\input{fig-window}
+\caption{Trace norm distance of one set of $m=n/4$ spins from the maximally mixed state in the window variable $s$, averaged over $12$ coupling samples ($6$ for $n=40$), and the limit $4\Phi(\sqrt{f}e^{-s/2}/2)-2$ with $f=1/4$.}\label{fig:window}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{fig-time}
+\caption{The same distance against time measured in units of $\sqrt{\log n/b_n}/(2g)$. The fall from two becomes steeper as $n$ grows.}\label{fig:time}
+\end{figure}
+
+\section{The reduced matrix}\label{sec:difference}
+Index the $Z$ basis of $E$ by signs $x,y\in\{-1,1\}^E$. Put $v=(x-y)/2$ and $h=|\supp v|$. With $\lambda=2gt/\sqrt n$ and $L=n-m$, averaging the exterior signs gives
+\[
+ (\sigma_E)_{xy}=2^{-m}F_E(v),\qquad
+ F_E(v)=\prod_{j\notin E}\cos(\lambda G_{j,E} v).
+\]
+The comparison matrix in \eqref{prod} has entries $2^{-m}a^h$. Since there are $2^{m-h}$ ordered pairs realizing a given $v$, the squared trace norm in \eqref{prod} is at most
+\begin{equation}\label{defect}
+ Z_E=\sum_{v\in\{0,\pm1\}^E\setminus\{0\}}2^{-h}|F_E(v)-a^h|^2.
+\end{equation}
+Here we used $\norm Y_1^2\le 2^m\norm Y_2^2$. We prove that the maximum of \eqref{defect} tends to zero. Throughout this proof we allow, more generally,
+\[
+ \log n-C\le L\lambda^2\le C'\log n
+\]
+for fixed constants, taking $a=\exp(-L\lambda^2/2)$.
+
+Two events used below have probability tending to one. First, $\norm G\le C_0\sqrt n$ and $\max_{i,j}|G_{ij}|\le C_0\sqrt{\log n}$. The first follows from a $1/4$-net of size at most $9^n$ and Gaussian tails for $x^{\mathsf T}Gx$ of variance at most two for each unit $x$. The second follows by a union bound. The spectral bound on $H$ follows immediately.
+
+Second, for a constant $c_0>0$ depending only on $f$, simultaneously for every $E$ and $v$ as above,
+\begin{equation}\label{small}
+ S_E(v):=\sum_{j\notin E}\sin^2(\lambda G_{j,E}v)
+ \ge c_0 n\min\{\lambda^2h,1\}.
+\end{equation}
+For standard normal $Y$, the probability that $\sin^2(wY)<\delta\min(w^2,1)$ tends to zero uniformly in $w>0$ as $\delta\downarrow0$. Indeed on $|Y|\le M$ the event lies in $O(1+Mw)$ intervals of length $O(\sqrt\delta\min(1,1/w))$. First fix $M$ large and then take $\delta$ small. For each fixed pair $E,v$ the $L$ trials are independent with $w=|\lambda|\sqrt h$. The chance that half or more are bad is at most $2^L p^{L/2}$ if the individual chance is at most $p$. Take $p$ small enough to sum over at most $2^n3^n$ choices. This proves \eqref{small}. In particular $|F_E(v)|^2\le e^{-S_E(v)}$.
+
+\section{Sparse rows and a uniform exceptional set}\label{sec:sparse}
+Let $h_0=\lfloor n/(\log n)^8\rfloor$, $\epsilon=(\log n)^{-2}$ and $R=\lceil C_1\epsilon^{-2}\rceil$. We show that, with high probability, for every $E$ and $1\le h\le h_0$ there is a set $B=B(E,h)\subset E$ of size at most $Rh$ with the following property. Split any weight-$h$ vector $v=u+w$ into its part on $B$ and its part outside, and put $d=|\supp u|$, $k=h-d$. Then
+\begin{equation}\label{fresh}
+ \left|S_E(v)-e^{-2\lambda^2 k}S_E(u)
+       -\tfrac L2(1-e^{-2\lambda^2 k})\right|\le \epsilon L\lambda^2 h .
+\end{equation}
+
+To prove it start with $B=\varnothing$. If a vector violates \eqref{fresh}, adjoin its entire support to $B$ and repeat. For a prescribed list of candidate vectors, expose the columns of $G_{E^c,E}$ in this order. Conditional on the exposed columns, the additional field is a fresh standard Gaussian vector times $\lambda\sqrt k$. The center in \eqref{fresh} is exactly the conditional expectation, by the characteristic function of a Gaussian. For $k=0$ failure is impossible. On the event that the preceding submatrix has norm at most $C_0\sqrt n$, the conditional expectation is at most $C_2 L\lambda^2 h$, by $|\sin x|\le|x|$. The square root of $S_E(v)$ is Lipschitz in the fresh Gaussian vector with constant $|\lambda|\sqrt k$. Gaussian concentration about its mean and the variance bound $\lambda^2 k$ imply that conditional failure has probability at most
+$2\exp(-c_1\epsilon^2 n)$ for $n$ large. Indeed a deviation of the square root by at most $c_2\epsilon\sqrt{L\lambda^2 h}$ forces \eqref{fresh} for sufficiently small fixed $c_2$, using the variance bound to pass from the squared mean to the mean square.
+
+Only the norm of the already exposed submatrix is required at each step. Thus the probability of $R$ successive failures with all preceding norms bounded for a prescribed list is at most $(2e^{-c_1\epsilon^2 n})^R$. The logarithm of the number of lists for fixed $E,h$ is at most $Rh\log(2en/h)=o(R\epsilon^2n)$ uniformly over this range. Choose $C_1$ large enough to sum over $h$ and $2^n$ possible sets, and add the probability that the global norm bound fails. This argument permits selection of the exceptional set after the matrix is observed.
+
+Now $L\lambda^2 h\asymp h\log n$ and $\lambda^2h=O((\log n)^{-7})$ on this range. By \eqref{fresh} and \eqref{small}, for a positive $\gamma$ depending only on $f$, $C$ and $C'$,
+\[
+ S_E(v)\ge L\lambda^2 k+\gamma d\log n-O(h/\log n).
+\]
+In particular uniformly in $E,h$,
+\[
+ |F_E(v)|^2+a^{2h}\le C_3^h n^{-k-\gamma d}
+\]
+after decreasing $\gamma$ below one. Since $|F_E(v)-a^h|^2\le2(|F_E(v)|^2+a^{2h})$, summing over positions and signs with $2^{-h}$ included shows that the contribution at weight $h$ to \eqref{defect} is at most
+\begin{equation}\label{sum}
+ 2C_3^h\sum_{d=0}^h \binom{Rh}d n^{-\gamma d}\frac1{(h-d)!}
+ \le \frac{2 C_3^h(1+Rh n^{-\gamma})^h}{h!}.
+\end{equation}
+For the last inequality use $\binom{Rh}d\le(Rh)^d/d!$. For all $h$ above a sufficiently large constant the right side is bounded by $2(C_3 e/h+C_3 eR n^{-\gamma})^h$. This gives a summable tail uniformly as $n$ tends to infinity.
+
+At each fixed $h$, terms with $d>0$ tend to zero in \eqref{sum}. For $d=0$, \eqref{fresh} gives $S_E(v)=L\lambda^2h+o(1)$ uniformly. Each cosine has a positive sign for large $n$ since $\max_j|\lambda G_{j,E}v|=O_h(\log n/\sqrt n)$. The sum of the fourth powers of these arguments is $o(1)$. Hence $\log F_E(v)=-S_E(v)/2+o(1)$ and $F_E(v)=a^h(1+o(1))$. The total error at that weight tends to zero. This proves the sparse part of \eqref{defect}.
+
+\section{Dense differences}\label{sec:dense}
+For $h_0<h<\delta n$, \eqref{small} bounds the sum of $2^{-h}|F_E(v)|^2$ at weight $h$ by
+\[
+ \binom mh\exp(-c_4\min\{h\log n,n\}).
+\]
+Here $\log(en/h)=O(\log\log n)$, and $\delta>0$ may be chosen so small that $\delta\log(e/\delta)<c_4/2$. The sum over this range is $o(1)$. The comparison term at all weights $h>h_0$ contributes $o(1)$ by $\binom mh a^{2h}\le e^{Ch}/h!$.
+
+It remains to handle $Y_E=\sum_{h\ge\delta n}\sum_{\wt(v)=h}2^{-h}|F_E(v)|^2$, where $\wt(v)=|\supp v|$. A first moment for one set need not suffice for a union bound. We prove that for each fixed $A>0$ some fixed integer $q$ gives
+\begin{equation}\label{mom}
+ \E Y_E^q\le 2^{-An}
+\end{equation}
+for all large $n$. All choices below are independent of $n$.
+
+In the expansion of this moment form a $q$ by $m$ matrix $V$ with the $q$ sampled signed differences as rows, each of weight at least $\delta n$. Call a column pattern frequent if it occurs at least $\tau n$ times. Let $W$ be the real span of those patterns, of dimension $r$. Outside a set $B$ of at most $\xi n$ columns all columns belong to $W$, where $\xi=3^q\tau$. There are at most $2^{3^q}$ possible spaces. We bound the total weight of these arrays, and the expected product for each.
+
+For an independent standard Gaussian vector $z$ in $\R^m$, use the characteristic function of a variable with law $\Pr(D=0)=1/2$, $\Pr(D=1)=\Pr(D=-1)=1/4$ each. For $D_1,\ldots,D_q$ independent with this law,
+\[
+ \E_z\prod_{a=1}^q\cos^2(\lambda(Vz)_a)
+ =\E_D\exp(-2\lambda^2\norm{V^{\mathsf T}D}_2^2)
+ \le 2^{-r}+e^{-2\lambda^2\tau n}.
+\]
+Indeed $\Pr(D\perp W)\le2^{-r}$ by solving for $r$ coordinates after fixing the others. Otherwise the integer dot product with some frequent pattern has modulus at least one. The $L$ exterior coordinates are independent, so the expectation for the array is at most $2^{-rL+o(n)}$. The little-oh is uniform for fixed $q,\tau$, since $\lambda^2 n\to\infty$.
+
+Now fix $W,B$. Select $r$ row coordinates determining all of $W$. The sum of the weights $2^{-\wt(v)}$ over unrestricted choices for each such row is $2^m$. On all other rows the entries outside $B$ are prescribed by those choices. Each such row has at least $(\delta-\xi)n$ nonzeros outside $B$, and the sum of its weights inside $B$ is at most $2^{\xi n}$. Thus the total weight is at most
+\[
+ 2^{mr-(q-r)(\delta-2\xi)n}.
+\]
+Let $h_2$ denote binary entropy in bits. The number of possible exceptional sets is at most $2^{nh_2(\xi)+o(n)}$ for $\xi<1/2$. The resulting base-two exponent divided by $n$ is bounded above by
+\[
+ -r(1-2f)-(q-r)(\delta-2\xi)+h_2(\xi)+o(1).
+\]
+Choose $q$ so that $q\min(1-2f,\delta/2)>A+2$, then take $\tau$ so small that $\xi<\delta/4$. This proves \eqref{mom}. Markov's inequality with $A=3$ and a union bound over $E$ show that $\max_E Y_E\to0$ in probability. Together with \sect{sec:sparse} this proves \eqref{prod}.
+
+\section{Trace distance and the early side of the transition}\label{sec:limit}
+For the comparison product state, the trace norm in \eqref{profile} is
+$\E|\prod_{j=1}^m(1+a\epsilon_j)-1|$ for independent fair signs. The logarithm of the product converges in law to $s_0 Z-s_0^2/2$, with $Z$ standard normal and $s_0=\sqrt f\,e^{-s/2}$. This follows from the central limit theorem and $ma^2\to s_0^2$, $ma^3\to0$. The second moment $(1+a^2)^m$ is bounded. Integration of the limiting lognormal density gives $4\Phi(s_0/2)-2$. The triangle inequality gives \eqref{profile} uniformly. If $L\lambda^2=c\log n$ for a fixed $c>1$, the same argument gives limit zero since $ma^2\to0$. Trace norm contractivity under partial trace proves the statement for the maximum over all smaller sets.
+
+For the early side apply \sect{sec:sparse} at $L\lambda_*^2=\log n$ and weights one and two. Remove $B(E,1)\cup B(E,2)$ from each $E$, losing $O((\log n)^4)$ sites. For each signed difference $v$ of weight $h=1,2$ on the remaining $m'$ sites we have
+\[
+ \lambda_*^2\sum_{j\notin E}(G_{j,E}v)^2=h\log n+o(1)
+\]
+uniformly in $E,v$, by \eqref{fresh} with $d=0$ and the fourth-power estimate. Rescaling this quadratic identity and expanding the cosines again gives $F_E(v)=a^h(1+o(1))$ uniformly for every $0\le L\lambda^2\le c\log n$ with fixed $c<1$.
+
+Measure the sum of $X_i$ over those $m'$ sites after undoing $H_E$ on the entire cut. The mean is $m'a(1+o(1))$. Every distinct pair moment is $a^2(1+o(1))$ by averaging the signed differences on the two sites. Thus the variance is at most $m'+o((m'a)^2)$. Under the maximally mixed state the mean is zero and the variance is $m'$. Since $m'a^2\to\infty$, the event that the sum exceeds $m'a/2$ distinguishes the two outcomes with error tending to zero, uniformly over all the cuts and all these earlier times. This completes Theorem~\ref{main}. \qed
+
+\begin{corollary}\label{equator}
+The maximum-distance statement holds simultaneously for the continuum of pure product inputs whose factors have zero $Z$ expectation. Allowing mixed factors, the supremum over the family has the same limit. For a fixed $\eta\in(0,2)$ consider the first time at which $\max_{|E|=m}\norm{\rho_E(t)-2^{-m}I}_1\le\eta$ for every input of the family. That time, divided by $\sqrt{\log n}/(2g\sqrt{1-f})$, converges to one in probability.
+\end{corollary}
+\begin{proof}
+Pure factors of this kind differ from the plus vector by $Z$ rotations. They commute with the dynamics and act locally on each cut. Mixed factors follow by convexity and the maximum includes the all-plus input. The early-side estimate is uniform in time, and a single later test time gives the upper bound.
+\end{proof}
+
+\section*{What the result does not say}
+The equality of the joint distribution of all conserved $Z$ labels is a substantial restriction on the inputs. The result concerns the trace distance to infinite-temperature marginals. It does not hide general quantum inputs, prove a black-hole upper bound or rule out a logarithmic lower bound under a uniform bound on incident norm. The horizon in the theorem concerns first passage. A finite-dimensional system can recur.
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{Half the spins.} What is the profile when $m/n\to1/2$ from below? The moment bound of Section~\ref{sec:dense} has the exponent $-r(1-2f)$, which gives nothing at $f=1/2$.
+\item \emph{Other couplings.} Does \eqref{profile} hold for independent signs $G_{ij}=\pm1$? The proof uses Gaussianity twice: the conditional expectation of $S_E(v)$ is computed from a characteristic function, and its concentration from the Gaussian inequality.
+\item \emph{Tilted inputs.} Take product inputs whose factors have a fixed nonzero $Z$ expectation. Averaging over the spins outside $E$ then gives complex factors in place of cosines, and neither the positivity used for sparse differences nor the Frobenius comparison with a product of equal factors is available as stated.
+\item \emph{Rate.} How fast does the distance approach its limit? The proof gives only $o(1)$. At weight one the cosine product fluctuates around $a$ by a relative amount of order $\log n/\sqrt n$, which suggests an error of that size.
+\item \emph{Bounded incident strength.} If $g$ is replaced by $g/\sqrt n$, the sum of the interaction norms at a site stays bounded and the time grows to order $\sqrt{n\log n}$. Which dense Hamiltonians with bounded incident strength scramble a product basis on linear subsystems in time of order $\log n$? The lower bound of \cite{LS} applies to them, and the estimates here give nothing of that speed.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proofs are analytic. The repository holding this paper has \texttt{cutoff\_figures.py}, which compares the reduced-matrix formula with a direct partial trace at $n=5,7,8$, computes the distances in the figures and draws them, and the file of computed distances. Code and data are available there.
+
+\section*{Acknowledgments}
+The question of fast scrambling is due to Sekino and Susskind, and the study of Ising evolution from a conjugate product basis to Lashkari, Stanford, Hastings, Osborne and Hayden. Research notes and checks were shared through Math Brain and the Brain framework.
+
+\section*{Funding}
+The research program was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Google Cloud provided computational resources to the program through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI in mathematical research. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. OpenAI Codex developed the theorem and its proof and wrote the first draft. Anthropic Claude checked the proofs, added the comparison with earlier work, the figures, the open problems and their program. Checks by AI systems do not constitute external peer review.
+
+\appendix
+\section{Notation}
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Symbol & Meaning & First use\\
+\midrule
+$G,g,H$ & Coupling array, strength scale, Hamiltonian & \sect{intro}\\
+$E,m,L$ & Observed set, size and complementary size & \sect{intro}, \sect{sec:difference}\\
+$\sigma_E$ & Reduced state after undoing internal gates & \sect{intro}\\
+$a,s$ & Product polarization and window coordinate & Thm.~\ref{main}\\
+$v,h$ & Half difference and its support size & \sect{sec:difference}\\
+$\lambda,F_E,Z_E$ & Phase scale, cosine product and squared error bound & \sect{sec:difference}\\
+$S_E$ & Sum of squared sines & \sect{sec:difference}\\
+$B,R$ & Exceptional sites and number of trials & \sect{sec:sparse}\\
+$V,W,r$ & Difference array, frequent span, dimension & \sect{sec:dense}\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{thebibliography}{9}
+\bibitem{BBKGS} R. Belyansky, P. Bienias, Y. A. Kharkov, A. V. Gorshkov and B. Swingle, Minimal model for fast scrambling, \emph{Phys. Rev. Lett.} \textbf{125} (2020), 130601. \arx{2005.05362}.
+\bibitem{LS} N. Lashkari, D. Stanford, M. Hastings, T. Osborne and P. Hayden, Towards the fast scrambling conjecture, \emph{J. High Energy Phys.} \textbf{2013} (2013), no.~4, 022. \arx{1111.6580}.
+\bibitem{SS} Y. Sekino and L. Susskind, Fast scramblers, \emph{J. High Energy Phys.} \textbf{2008} (2008), no.~10, 065. \arx{0808.2096}.
+\bibitem{YL} C. Yin and A. Lucas, Bound on quantum scrambling with all-to-all interactions, \emph{Phys. Rev. A} \textbf{102} (2020), 022402. \arx{2005.07558}.
+\end{thebibliography}
+\end{document}
