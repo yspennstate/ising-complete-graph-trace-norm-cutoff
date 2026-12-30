@@ -1,5 +1,7 @@
 # A simultaneous trace norm cutoff for Ising evolution on the complete graph
 
+Paper: [ising-cutoff.pdf](ising-cutoff.pdf)
+
 Yitzchak Shmalo
 
 A commuting Ising Hamiltonian with independent Gaussian couplings of size n^(-1/2) acts on a
