@@ -78,6 +78,8 @@ The second assertion holds simultaneously for every indicated input. The largest
 
 The time unit is fixed by $g$. With high probability $\norm H=O(gn)$ and every row has squared coupling sum $O(g^2)$. The absolute incident sums have order $g\sqrt n$ by concentration. This example therefore does not obey an absolute incident strength bound independent of $n$. At fixed $f$ the transition time is asymptotic to $\sqrt{\log n}/(2g\sqrt{1-f})$ and its window has order $1/(g\sqrt{\log n})$. The limit is for the full trace norm, whose maximum is two.
 
+The limit in \eqref{profile} for one subsystem chosen in advance is also proved in \cite{Wa}. For a balanced split, with $|E|$ and $n-|E|$ differing by a fixed integer, which Theorem~\ref{main} does not cover, the spectrum of the reduced state is treated in \cite{Sh}. There, at the times \eqref{time} with $m=|E|$, so that $b_n=1-|E|/n\to1/2$, the moments of the rescaled spectrum converge to sums over rooted plane trees, and when $4g^2b_nt^2\ge A\log n$ with $A>1$ its empirical law converges to the Marchenko--Pastur law.
+
 Figures~\ref{fig:window} and~\ref{fig:time} show the distance at small sizes, computed from the exact formula for the reduced matrix for one set $E$ and averaged over sampled couplings. The values lie above the limit profile; the convergence is slow.
 
 \begin{figure}[ht]
@@ -247,6 +249,8 @@ $V,W,r$ & Difference array, frequent span, dimension & \sect{sec:dense}\\
 \bibitem{BBKGS} R. Belyansky, P. Bienias, Y. A. Kharkov, A. V. Gorshkov and B. Swingle, Minimal model for fast scrambling, \emph{Phys. Rev. Lett.} \textbf{125} (2020), 130601. \arx{2005.05362}.
 \bibitem{LS} N. Lashkari, D. Stanford, M. Hastings, T. Osborne and P. Hayden, Towards the fast scrambling conjecture, \emph{J. High Energy Phys.} \textbf{2013} (2013), no.~4, 022. \arx{1111.6580}.
 \bibitem{SS} Y. Sekino and L. Susskind, Fast scramblers, \emph{J. High Energy Phys.} \textbf{2008} (2008), no.~10, 065. \arx{0808.2096}.
+\bibitem{Sh} Y. Shmalo, The Page spectrum from commuting two-body couplings, 2026, \url{https://doi.org/10.5281/zenodo.25744846}.
+\bibitem{Wa} Y. Shmalo, Watching a scrambling transition: exact finite-size predictions for random Ising circuits, 2026, \url{https://github.com/yspennstate/watching-a-scrambling-transition}.
 \bibitem{YL} C. Yin and A. Lucas, Bound on quantum scrambling with all-to-all interactions, \emph{Phys. Rev. A} \textbf{102} (2020), 022402. \arx{2005.07558}.
 \end{thebibliography}
 \end{document}
